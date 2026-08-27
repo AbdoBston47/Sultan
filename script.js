@@ -8,7 +8,7 @@ const menu={
   ],
   huvudratt:[
     ['Kyckling Pasta al Pollo','179','Kyckling, paprika, champinjoner, purjolök, grädde och parmesan'],
-    ['Cheeseburgare','139','Bröd, 100 g kött, ost, dressing, lökringar, tomat, lök, coleslaw, sallad, bearnaise och ketchup. Pommes ingår'],
+    ['SMASHBURGER','149','Bröd, 100 g kött, ost, dressing, lökringar, tomat, lök, coleslaw, sallad, bearnaise och ketchup. Pommes ingår'],
     ['Caesarsallad','179','Romansallad, parmesan, krutonger och kyckling'],
     ['Grekisk sallad','179','Mixsallad, cocktailtomat, gurka, oliver och rödlök. Välj Rhode Island-dressing eller vinägrett']
   ],
@@ -35,15 +35,9 @@ const menu={
     ['Sultan mix juice','84','Apelsin och citron'],
     ['Avokadosmoothie','94','Avokado, mjölk, socker och honung'],
     ['Sultan smoothie','94','Blandning av frukter, honung och mjölk']
-  ],
-  shisha:[
-    ['Vattenpipa','275','Välj bland flera klassiska smaker'],
-    ['Fräsch apelsin eller äpple','300','Serveras i färsk frukt'],
-    ['Fräsch ananas','350','Serveras i färsk ananas'],
-    ['Sultan mix','275','Husets smakblandning']
   ]
 };
-const labels={forratt:'Förrätter',huvudratt:'Huvudrätter',grill:'Från grillen',dessert:'Desserter',kaffe:'Kaffe',dryck:'Alkoholfritt',shisha:'Vattenpipa'};
+const labels={forratt:'Förrätter',huvudratt:'Huvudrätter',grill:'Från grillen',dessert:'Desserter',kaffe:'Kaffe',dryck:'Juice'};
 const list=document.querySelector('#menu-list');function showMenu(cat,index=0){list.innerHTML=menu[cat].map(d=>`<article class="dish"><strong>${d[0]}</strong><span>${d[1]} kr</span><p>${d[2]}</p></article>`).join('');document.querySelector('.menu-number').textContent=String(index+1).padStart(2,'0');list.setAttribute('aria-label',labels[cat]);}
 showMenu('forratt');document.querySelectorAll('.tabs button').forEach((b,i)=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');showMenu(b.dataset.cat,i)}));
 document.querySelectorAll('.orbit-card').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.orbit-card').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('#concept-text').textContent=concepts[b.dataset.concept]}));
